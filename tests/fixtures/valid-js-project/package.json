@@ -1,0 +1,13 @@
+{
+  "name": "valid-js-project",
+  "version": "1.0.0",
+  "description": "A small, healthy Node.js project used as a VibeCheck fixture.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  }
+}

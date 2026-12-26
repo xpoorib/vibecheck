@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/xpoorib/vibecheck/main/docs/config.schema.json",
+  "title": "VibeCheck configuration",
+  "description": "Configuration for the VibeCheck CLI. Every field is optional; CLI flags always win.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint. VibeCheck ignores this field."
+    },
+    "ignore": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Additional ignore patterns using gitignore semantics. A leading ! re-includes a path."
+    },
+    "ignoreRules": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Rule ids that are reported as suppressed instead of active."
+    },
+    "severity": {
+      "type": "object",
+      "description": "Per-rule severity overrides. Use \"off\" to disable a rule.",
+      "propertyNames": { "pattern": "^[a-z]+/[a-z0-9-]+$" },
+      "additionalProperties": {
+        "enum": ["critical", "high", "medium", "low", "info", "off"]
+      }
+    },
+    "checks": {
+      "type": "object",
+      "description": "Enable or disable whole checks by id.",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "failOn": {
+      "enum": ["critical", "high", "medium", "low", "info", "none"],
+      "description": "Exit with code 1 when a finding at or above this severity exists. Default: high."
+    },
+    "maxFileSizeKb": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Skip files larger than this many KiB. Default: 1024."
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "typescript": { "type": "boolean" },
+        "eslint": { "type": "boolean" },
+        "audit": { "type": "boolean" },
+        "outdated": { "type": "boolean" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Run the build command during scans. Equivalent to --build."
+        },
+        "command": {
+          "type": "string",
+          "description": "Explicit build command, for example \"npm run build\"."
+        },
+        "timeoutMs": { "type": "integer", "minimum": 1000 }
+      }
+    },
+    "commandTimeoutMs": {
+      "type": "integer",
+      "minimum": 1000,
+      "description": "Timeout for external commands such as tsc and eslint."
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ignore": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Variable names that come from the host environment and should not be reported."
+        },
+        "envFiles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Extra env files to read variable names from."
+        },
+        "publicPrefixes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Additional prefixes that are safe to expose to client bundles."
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxMarkersPerFile": { "type": "integer", "minimum": 0 },
+        "detectUnusedFiles": { "type": "boolean" }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "critical": { "type": "number", "minimum": 0 },
+            "high": { "type": "number", "minimum": 0 },
+            "medium": { "type": "number", "minimum": 0 },
+            "low": { "type": "number", "minimum": 0 },
+            "info": { "type": "number", "minimum": 0 }
+          }
+        },
+        "passThreshold": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formats": {
+          "type": "array",
+          "items": { "enum": ["terminal", "json", "html"] }
+        },
+        "outputDir": { "type": "string" }
+      }
+    }
+  }
+}

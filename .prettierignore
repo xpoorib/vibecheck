@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-test
+coverage
+package-lock.json
+tests/fixtures
+tests/fixtures/**/node_modules
+examples/**/node_modules
+examples/**/package-lock.json
+vibecheck-report.*
+*.log
+.DS_Store
+
+# Generated documentation (npm run docs:rules)
+docs/rules.md

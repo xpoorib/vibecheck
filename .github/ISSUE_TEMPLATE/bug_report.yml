@@ -1,0 +1,61 @@
+name: Bug report
+description: Something VibeCheck did that it should not have done
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not paste real credentials, `.env` values or
+        proprietary source code. Use a minimal reproduction instead.
+  - type: input
+    id: version
+    attributes:
+      label: VibeCheck version
+      description: Output of `vibecheck --version`.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js and OS
+      placeholder: Node.js 20.11.1 on Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: shell
+      placeholder: vibecheck scan . --ci
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `vibecheck doctor`
+      description: This explains the detected environment and configuration.
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected to happen
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+      description: Include the relevant report output, with secrets removed.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: A small project or file layout that triggers the bug.
+    validations:
+      required: false

@@ -1,0 +1,21 @@
+{
+  "name": "healthy-node-cli",
+  "version": "1.0.0",
+  "description": "Example project: a zero-dependency Node.js CLI that VibeCheck scans cleanly.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "slug": "./bin/slug.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "start": "node bin/slug.js",
+    "test": "node --test"
+  }
+}

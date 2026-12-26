@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/xpoorib/vibecheck/main/docs/config.schema.json",
+  "failOn": "high",
+  "ignore": ["dist/**", "dist-test/**", "tests/fixtures/**", "examples/intentionally-broken/**"],
+  "report": {
+    "formats": ["terminal"]
+  }
+}
