@@ -47,8 +47,8 @@ This repository dogfoods the feature: `.vibecheck/rules/no-var.json` bans `var` 
 For analyzers that need real logic, the library API accepts a custom analyzer list — this is the supported extension point for embedders (editor extensions, CI wrappers):
 
 ```ts
-import { runScan } from 'vibecheck';
-import type { Analyzer } from 'vibecheck';
+import { runScan } from '@xpoorib/vibecheck';
+import type { Analyzer } from '@xpoorib/vibecheck';
 
 const myAnalyzer: Analyzer = {
   id: 'mine',

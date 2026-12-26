@@ -38,7 +38,7 @@ Prints the effective configuration (JSON) and where it was loaded from.
 ## Library API
 
 ```ts
-import { runScan, renderReport } from 'vibecheck';
+import { runScan, renderReport } from '@xpoorib/vibecheck';
 const { report } = await runScan({ root: '.', execute: false });
 const text = renderReport(report, 'json', false);
 ```

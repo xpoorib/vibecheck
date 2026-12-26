@@ -80,7 +80,7 @@ Or use the reusable workflow in `.github/workflows/vibecheck.yml` — see [docs/
 ## Library API
 
 ```ts
-import { runScan, renderReport } from 'vibecheck';
+import { runScan, renderReport } from '@xpoorib/vibecheck';
 
 const { report } = await runScan({ root: '.' });
 console.log(renderReport(report, 'markdown', false));

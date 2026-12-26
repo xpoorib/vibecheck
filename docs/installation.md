@@ -23,7 +23,7 @@ npm link   # exposes the "vibecheck" bin from package.json
 Not yet published (see PROJECT_STATUS.md). Once published:
 
 ```bash
-npm install -g vibecheck
+npm install -g @xpoorib/vibecheck
 vibecheck scan .
 ```
 
