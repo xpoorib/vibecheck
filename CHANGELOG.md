@@ -4,6 +4,10 @@ All notable changes to VibeCheck are documented here. Format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- npm package name is now scoped (`@xpoorib/vibecheck`): the unscoped name `vibecheck` is already owned on npm by an unrelated project, so the first publish uses the owner's scope. The CLI binary remains `vibecheck`. `publishConfig.access` is set to `public` (required for scoped packages).
+
 ### Added
 
 - Declarative custom rules: JSON rule files in `.vibecheck/rules/*.json` (schema-validated, regex-only, ReDoS-guarded) run as the `custom-rules` analyzer; invalid rules surface as findings instead of crashing scans. Ships with a dogfooded `no-var` example rule.
