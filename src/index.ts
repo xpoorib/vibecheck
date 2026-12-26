@@ -13,6 +13,13 @@ export {
   formatGithub,
 } from './reporters/reporters.js';
 export { writeBaseline, readBaseline, applyBaseline } from './core/baseline.js';
+export {
+  customRulesAnalyzer,
+  loadCustomRules,
+  CustomRuleSchema,
+  CUSTOM_RULES_DIR,
+} from './analyzers/customRules.js';
+export type { CustomRule, LoadedCustomRules } from './analyzers/customRules.js';
 export { VERSION } from './version.js';
 export * from './types/index.js';
 export type { Analyzer } from './types/index.js';

@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "id": "no-var",
+      "severity": "low",
+      "title": "Avoid 'var' declarations",
+      "message": "A 'var' declaration was found; prefer 'const' or 'let' for predictable scoping.",
+      "pattern": "\\bvar\\s+[A-Za-z_$][A-Za-z0-9_$]*\\s*=",
+      "files": ["src/**/*.ts"],
+      "suggestion": "Replace 'var' with 'const' (or 'let' when reassignment is needed)."
+    }
+  ]
+}

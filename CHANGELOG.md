@@ -4,6 +4,20 @@ All notable changes to VibeCheck are documented here. Format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- Declarative custom rules: JSON rule files in `.vibecheck/rules/*.json` (schema-validated, regex-only, ReDoS-guarded) run as the `custom-rules` analyzer; invalid rules surface as findings instead of crashing scans. Ships with a dogfooded `no-var` example rule.
+- Repository self-scan config (`.vibecheckrc.json`) ignoring `examples/**` and `tests/**`.
+
+### Fixed
+
+- Security workflow failure: upgraded production dep `zod` 3→4 (high-severity advisory) and dev stack `vitest` 2→5 / `vite` 8 (critical transitive advisories). `npm audit` now reports 0 vulnerabilities.
+- GitHub Actions: bumped `actions/checkout`→v7, `actions/setup-node`→v7, `codeql-action`→v4; added per-job timeouts and CI concurrency cancellation (a macOS runner cancellation previously burned ~37 minutes).
+
+### Changed
+
+- `commander` 12→14, `typescript` →5.9, `tsx` latest (within-major tooling refresh; no API changes for library consumers).
+
 ## [0.1.0] - 2026-12-26
 
 First working release candidate — bootstrapped from an empty repository.

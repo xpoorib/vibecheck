@@ -11,6 +11,7 @@ import { qualityAnalyzer } from '../analyzers/quality.js';
 import { configurationAnalyzer } from '../analyzers/configuration.js';
 import { architectureAnalyzer } from '../analyzers/architecture.js';
 import { performanceAnalyzer } from '../analyzers/performance.js';
+import { customRulesAnalyzer } from '../analyzers/customRules.js';
 import { buildValidator, testValidator, typescriptValidator } from '../validators/validators.js';
 import { VERSION } from '../version.js';
 import type {
@@ -33,6 +34,7 @@ export const DEFAULT_ANALYZERS: Analyzer[] = [
   configurationAnalyzer,
   architectureAnalyzer,
   performanceAnalyzer,
+  customRulesAnalyzer,
   typescriptValidator,
   buildValidator,
   testValidator,
