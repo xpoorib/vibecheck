@@ -40,7 +40,7 @@
     "security"
   ],
   "dependencies": {
-    "commander": "^12.1.0",
+    "commander": "^15.1.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
