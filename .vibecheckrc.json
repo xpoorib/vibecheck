@@ -1,0 +1,10 @@
+{
+  "ignore": ["examples/**", "tests/**"],
+  "disabledAnalyzers": [],
+  "failOn": "high",
+  "allowExecution": false,
+  "timeoutMs": 120000,
+  "maxFileLines": 1000,
+  "maxFanIn": 25,
+  "rules": {}
+}

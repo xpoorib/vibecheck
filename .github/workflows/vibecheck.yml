@@ -1,0 +1,48 @@
+name: VibeCheck
+
+# Reusable workflow: scan a repository with VibeCheck in CI.
+# Usage:
+#   jobs:
+#     vibecheck:
+#       uses: xpoorib/vibecheck/.github/workflows/vibecheck.yml@main
+#       with:
+#         fail-on: high
+
+on:
+  workflow_call:
+    inputs:
+      fail-on:
+        description: Minimum severity that fails the check
+        type: string
+        default: high
+      path:
+        description: Directory to scan
+        type: string
+        default: '.'
+      ref:
+        description: Git ref of vibecheck to use
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build VibeCheck
+        run: |
+          git clone --depth 1 --branch "${{ inputs.ref }}" https://github.com/xpoorib/vibecheck.git /tmp/vibecheck-src
+          npm --prefix /tmp/vibecheck-src ci
+          npm --prefix /tmp/vibecheck-src run build
+      - name: Run VibeCheck
+        run: |
+          node /tmp/vibecheck-src/dist/cli/index.js scan "${{ inputs.path }}" --ci --fail-on "${{ inputs.fail-on }}"
+          node /tmp/vibecheck-src/dist/cli/index.js scan "${{ inputs.path }}" --format markdown -o /tmp/vibecheck-report.md --fail-on info >> "$GITHUB_STEP_SUMMARY" || true

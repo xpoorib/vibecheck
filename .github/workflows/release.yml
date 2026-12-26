@@ -1,0 +1,36 @@
+name: Release
+
+# Manual/publish pipeline skeleton. Publishing to npm requires an
+# NPM_TOKEN secret and maintainer authorization — this workflow is
+# workflow_dispatch-only and never publishes implicitly.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to npm (requires NPM_TOKEN secret)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run typecheck && npm run lint && npm run build && npm test
+      - run: npm pack --dry-run
+      - name: Publish to npm
+        if: ${{ inputs.publish }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
