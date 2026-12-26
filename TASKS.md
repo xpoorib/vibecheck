@@ -44,7 +44,7 @@ Legend: ✅ verified · 🟡 implemented, partially verified · ⬜ not implemen
 
 ## Phase 9 — Advanced platform
 
-- ⬜ Declarative custom-rules loader (`.vibecheck/rules/`) — designed in docs/plugins.md
+- ✅ Declarative custom-rules loader (`.vibecheck/rules/*.json`) — shipped + tested (see docs/plugins.md)
 - ⬜ VS Code extension, GitHub App, web dashboard — future; engine API is ready
 - ⬜ AI-assisted analysis (optional, future) — deliberately absent in v0.1
 
@@ -52,5 +52,6 @@ Legend: ✅ verified · 🟡 implemented, partially verified · ⬜ not implemen
 
 - ✅ Build, `npm pack` contents check (see PROJECT_STATUS.md verification log)
 - ✅ Packed-tarball install smoke test
+- ✅ Dependency audit clean (0 vulnerabilities) after zod 4 / vitest 5 / vite 8 upgrades
 - 🚫 npm publish — requires NPM_TOKEN + maintainer authorization
 - 🚫 GitHub Release publication — maintainer action after PR merge
