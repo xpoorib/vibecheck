@@ -1,1 +1,0 @@
-# Reserved for declarative custom rules (see docs/plugins.md). The v0.1 engine reads custom analyzers via the library API; this directory is part of the planned declarative-rules design and is intentionally inert today.
