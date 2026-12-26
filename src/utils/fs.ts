@@ -42,29 +42,38 @@ export function joinRel(root: string, relPath: string): string {
   return join(root, ...relPath.split('/'));
 }
 
-/** Simple glob-ish match: supports `*`, `**`, `?` and literal substrings. */
+/** Simple glob match: double-star-slash = zero or more directories, trailing slash-double-star = everything below, single star = within a segment, `?` = one non-separator char. */
 export function globMatch(pattern: string, path: string): boolean {
   const pat = pattern.replace(/\\/g, '/');
   if (!pat.includes('*') && !pat.includes('?')) {
-    return (
-      path === pat || path.startsWith(pat.endsWith('/') ? pat : pat + '/') || path.includes(pat)
-    );
+    return path === pat || path.startsWith(pat.endsWith('/') ? pat : pat + '/') || path.includes(pat);
   }
-  const re = new RegExp(
-    '^' +
-      pat
-        .split('**')
-        .map((part) =>
-          part
-            .split('*')
-            .map((seg) => seg.replace(/[.+^${}()|[\]\\]/g, '\\$&'))
-            .join('[^/]*'),
-        )
-        .join('.*') +
-      '$',
-  );
-  return re.test(path);
+  let re = '';
+  let i = 0;
+  while (i < pat.length) {
+    if (pat.startsWith('**/', i)) {
+      re += '(?:.*/)?';
+      i += 3;
+    } else if (pat.startsWith('/**', i) && i + 3 === pat.length) {
+      re += '(?:/.*)?';
+      i += 3;
+    } else if (pat.startsWith('**', i)) {
+      re += '.*';
+      i += 2;
+    } else if (pat[i] === '*') {
+      re += '[^/]*';
+      i++;
+    } else if (pat[i] === '?') {
+      re += '[^/]';
+      i++;
+    } else {
+      re += (pat[i] ?? '').replace(/[.+^${}()|[\]\\]/g, '\\$&');
+      i++;
+    }
+  }
+  return new RegExp('^' + re + '$').test(path);
 }
+
 
 export function isIgnored(relPath: string, patterns: string[]): boolean {
   return patterns.some((p) => globMatch(p, relPath));
