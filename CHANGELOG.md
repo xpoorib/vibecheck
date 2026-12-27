@@ -4,6 +4,12 @@ All notable changes to VibeCheck are documented here. Format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
+### Fixed
+
+- `vibecheck --version` now derives the version from `package.json` at runtime. In 0.1.0–0.1.1 it printed a hardcoded constant (`0.1.0`) that drifted from the published manifest version after the 0.1.1 bump. Added a regression test asserting `VERSION` always equals the manifest version.
+
 ## [0.1.1] - 2026-12-27
 
 ### Added
