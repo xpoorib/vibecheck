@@ -39,9 +39,21 @@ jobs:
             echo "::error::NPM_TOKEN secret is missing or empty. Add an npm Automation token as the NPM_TOKEN repository secret (Settings -> Secrets and variables -> Actions)."
             exit 1
           fi
-          npm whoami
+          NPM_USER=$(npm whoami) || { echo "::error title=npm whoami failed::Token rejected by npm (invalid, expired, or wrong type). Recreate an Automation token on npmjs.com tied to your organization and update the NPM_TOKEN secret."; exit 1; }
+          echo "::notice title=Authenticated npm user::${NPM_USER}"
+          echo "Authenticated npm user: ${NPM_USER}"
       - name: Publish to npm
         if: ${{ inputs.publish }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --access public
+        run: |
+          CODE=0
+          OUT=$(npm publish --access public 2>&1) || CODE=$?
+          printf '%s
+' "$OUT"
+          if [ "$CODE" -ne 0 ]; then
+            ERR=$(printf '%s
+' "$OUT" | grep -i '^npm error' | head -5 | paste -sd' ' -)
+            echo "::error title=npm publish failed::${ERR:-npm publish exited with code $CODE (see log above)}"
+          fi
+          exit "$CODE"
