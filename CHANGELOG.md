@@ -4,6 +4,10 @@ All notable changes to VibeCheck are documented here. Format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- Dev toolchain refresh (all verified locally and in CI): `eslint` 9→10, `typescript-eslint` →8.77, `@types/node` 22→26. TypeScript intentionally stays on 5.9: `typescript-eslint` currently declares peer `typescript <6.1.0`, and TypeScript 7.1 fails this codebase's build today (evaluated and rejected with evidence; Dependabot PR for TS7 closed as blocked).
+
 ## [0.1.0] - 2026-12-26
 
 First working release: bootstrapped from an empty repository, published as the scoped npm package `@xpoorib/vibecheck` (unscoped `vibecheck` is owned by an unrelated project; CLI binary remains `vibecheck`).
