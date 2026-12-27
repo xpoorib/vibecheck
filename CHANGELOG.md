@@ -4,6 +4,10 @@ All notable changes to VibeCheck are documented here. Format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-26
+
+First working release: bootstrapped from an empty repository, published as the scoped npm package `@xpoorib/vibecheck` (unscoped `vibecheck` is owned by an unrelated project; CLI binary remains `vibecheck`).
+
 ### Changed
 
 - npm package name is now scoped (`@xpoorib/vibecheck`): the unscoped name `vibecheck` is already owned on npm by an unrelated project, so the first publish uses the owner's scope. The CLI binary remains `vibecheck`. `publishConfig.access` is set to `public` (required for scoped packages).
@@ -18,13 +22,7 @@ All notable changes to VibeCheck are documented here. Format follows [Keep a Cha
 - Security workflow failure: upgraded production dep `zod` 3→4 (high-severity advisory) and dev stack `vitest` 2→5 / `vite` 8 (critical transitive advisories). `npm audit` now reports 0 vulnerabilities.
 - GitHub Actions: bumped `actions/checkout`→v7, `actions/setup-node`→v7, `codeql-action`→v4; added per-job timeouts and CI concurrency cancellation (a macOS runner cancellation previously burned ~37 minutes).
 
-### Changed
-
 - `commander` 12→14, `typescript` →5.9, `tsx` latest (within-major tooling refresh; no API changes for library consumers).
-
-## [0.1.0] - 2026-12-26
-
-First working release candidate — bootstrapped from an empty repository.
 
 ### Added
 
@@ -36,7 +34,7 @@ First working release candidate — bootstrapped from an empty repository.
 - Configuration: `.vibecheckrc.json` / `vibecheck.config.json` / `package.json#vibecheck` (zod-validated), per-rule severity overrides, disabled analyzers, ignore globs, inline `vibecheck-disable-next-line` suppressions.
 - Baselines (`--baseline` / `--write-baseline`), changed-file scanning (`--changed`), CI-friendly exit codes (0/1/2).
 - Library API: `runScan`, `renderReport`, discovery/scanner/baseline exports.
-- 31 automated tests (unit + integration + CLI e2e), GitHub Actions CI (lint/typecheck/test/build, security audit, CodeQL), Dependabot.
+- 37 automated tests (unit + integration + CLI e2e, incl. secret-redaction and packed-bin regression tests), GitHub Actions CI (lint/typecheck/test/build, security audit, CodeQL), Dependabot.
 - Docs: architecture, installation, configuration, CLI reference, analyzers, security, plugins design, integrations, troubleshooting; examples; CONTRIBUTING/CODE_OF_CONDUCT/SECURITY.
 
 ### Known limitations
