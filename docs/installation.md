@@ -2,7 +2,16 @@
 
 Requirements: Node.js ≥ 18 (LTS recommended), npm/pnpm/yarn.
 
-## From source (current release path)
+## From npm (recommended)
+
+VibeCheck is published on npm as the scoped package [`@xpoorib/vibecheck`](https://www.npmjs.com/package/@xpoorib/vibecheck) (the unscoped name `vibecheck` belongs to an unrelated older project; the installed command is still `vibecheck`).
+
+```bash
+npm install -g @xpoorib/vibecheck
+vibecheck scan .
+```
+
+## From source
 
 ```bash
 git clone https://github.com/xpoorib/vibecheck.git
@@ -16,15 +25,6 @@ Link the binary locally if you want `vibecheck` on your PATH:
 
 ```bash
 npm link   # exposes the "vibecheck" bin from package.json
-```
-
-## From npm
-
-Not yet published (see PROJECT_STATUS.md). Once published:
-
-```bash
-npm install -g @xpoorib/vibecheck
-vibecheck scan .
 ```
 
 ## Verify the installation

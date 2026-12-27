@@ -1,6 +1,6 @@
 {
   "name": "@xpoorib/vibecheck",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The quality gate for AI-generated code. Scan, test, and validate your AI-built projects before shipping.",
   "type": "module",
   "license": "MIT",
@@ -55,5 +55,13 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xpoorib/vibecheck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xpoorib/vibecheck/issues"
+  },
+  "homepage": "https://github.com/xpoorib/vibecheck#readme"
 }

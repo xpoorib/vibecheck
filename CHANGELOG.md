@@ -4,6 +4,16 @@ All notable changes to VibeCheck are documented here. Format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-27
+
+### Added
+
+- README now leads with the real installation command (`npm install -g @xpoorib/vibecheck`); installation docs updated to match the published state.
+
+### Fixed
+
+- Package manifest now declares `repository`, `bugs`, and `homepage`, so the GitHub repository page can link to the npm package (previously missing from the published manifest).
+
 ### Changed
 
 - Dev toolchain refresh (all verified locally and in CI): `eslint` 9→10, `typescript-eslint` →8.77, `@types/node` 22→26. TypeScript intentionally stays on 5.9: `typescript-eslint` currently declares peer `typescript <6.1.0`, and TypeScript 7.1 fails this codebase's build today (evaluated and rejected with evidence; Dependabot PR for TS7 closed as blocked).
