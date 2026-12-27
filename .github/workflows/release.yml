@@ -49,11 +49,9 @@ jobs:
         run: |
           CODE=0
           OUT=$(npm publish --access public 2>&1) || CODE=$?
-          printf '%s
-' "$OUT"
+          printf '%s\n' "$OUT"
           if [ "$CODE" -ne 0 ]; then
-            ERR=$(printf '%s
-' "$OUT" | grep -i '^npm error' | head -5 | paste -sd' ' -)
+            ERR=$(printf '%s\n' "$OUT" | grep -i '^npm error' | head -5 | paste -sd' ' -)
             echo "::error title=npm publish failed::${ERR:-npm publish exited with code $CODE (see log above)}"
           fi
           exit "$CODE"
