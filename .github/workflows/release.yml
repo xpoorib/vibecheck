@@ -30,8 +30,18 @@ jobs:
       - run: npm ci
       - run: npm run typecheck && npm run lint && npm run build && npm test
       - run: npm pack --dry-run
+      - name: Verify npm authentication
+        if: ${{ inputs.publish }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::NPM_TOKEN secret is missing or empty. Add an npm Automation token as the NPM_TOKEN repository secret (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          npm whoami
       - name: Publish to npm
         if: ${{ inputs.publish }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --provenance --access public
+        run: npm publish --access public
