@@ -6,17 +6,23 @@
 
 AI coding tools make it easy to generate a lot of code, fast. What they don't do is guarantee that the code imports what it thinks it imports, declares the packages it uses, documents its environment, or avoids leaking secrets. **VibeCheck** is an independent, open-source QA layer that examines a project and produces actionable, evidence-based findings — completely locally, with no AI API and no account required.
 
+## Installation
+
+```bash
+npm install -g @xpoorib/vibecheck
+```
+
+Then scan any project:
+
+```bash
+vibecheck scan .
+```
+
+> The package is scoped (`@xpoorib/vibecheck`) because the unscoped name `vibecheck` is owned by an unrelated older project on npm. The installed command is still `vibecheck`.
+
 ## Quick start
 
 ```bash
-# from a local checkout
-npm install
-npm run build
-
-# scan the current project
-node dist/cli/index.js scan .
-
-# or, once published / linked:
 vibecheck scan .
 vibecheck scan --format json          # machine-readable report
 vibecheck scan --format html -o report.html
